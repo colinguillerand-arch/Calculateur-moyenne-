@@ -20,34 +20,43 @@
         <item code="2#note2#pasliste" algoitem="LIRE note2"/>
         <item code="4#Note 3 :#0" algoitem='AFFICHER "Note 3 :"'/>
         <item code="2#note3#pasliste" algoitem="LIRE note3"/>
-        <item code="5#moyenne#(note1+note2+note3)/3#pasliste" algoitem="moyenne PREND_LA_VALEUR (note1+note2+note3)/3"/>
-        <item code="4#Moyenne : #0" algoitem='AFFICHER "Moyenne : "'/>
-        <item code="3#moyenne#0#pasliste" algoitem="AFFICHER moyenne"/>
-        <item code="6#moyenne&gt;=16" algoitem="SI (moyenne&gt;=16) ALORS">
+        <item code="6#note1&lt;0 OU note1&gt;20 OU note2&lt;0 OU note2&gt;20 OU note3&lt;0 OU note3&gt;20" algoitem="SI (note1&lt;0 OU note1&gt;20 OU note2&lt;0 OU note2&gt;20 OU note3&lt;0 OU note3&gt;20) ALORS">
             <item code="7#debutsi" algoitem="DEBUT_SI"/>
-            <item code="4# - Très bien#0" algoitem='AFFICHER " - Très bien"'/>
+            <item code="4#Erreur : chaque note doit être entre 0 et 20#0" algoitem='AFFICHER "Erreur : chaque note doit être entre 0 et 20"'/>
             <item code="8#finsi" algoitem="FIN_SI"/>
             <item code="9#sinon" algoitem="SINON">
                 <item code="10#debutsinon" algoitem="DEBUT_SINON"/>
-                <item code="6#moyenne&gt;=14" algoitem="SI (moyenne&gt;=14) ALORS">
+                <item code="5#moyenne#(note1+note2+note3)/3#pasliste" algoitem="moyenne PREND_LA_VALEUR (note1+note2+note3)/3"/>
+                <item code="4#Moyenne : #0" algoitem='AFFICHER "Moyenne : "'/>
+                <item code="3#moyenne#0#pasliste" algoitem="AFFICHER moyenne"/>
+                <item code="6#moyenne&gt;=16" algoitem="SI (moyenne&gt;=16) ALORS">
                     <item code="7#debutsi" algoitem="DEBUT_SI"/>
-                    <item code="4# - Bien#0" algoitem='AFFICHER " - Bien"'/>
+                    <item code="4# - Très bien#0" algoitem='AFFICHER " - Très bien"'/>
                     <item code="8#finsi" algoitem="FIN_SI"/>
                     <item code="9#sinon" algoitem="SINON">
                         <item code="10#debutsinon" algoitem="DEBUT_SINON"/>
-                        <item code="6#moyenne&gt;=12" algoitem="SI (moyenne&gt;=12) ALORS">
+                        <item code="6#moyenne&gt;=14" algoitem="SI (moyenne&gt;=14) ALORS">
                             <item code="7#debutsi" algoitem="DEBUT_SI"/>
-                            <item code="4# - Assez bien#0" algoitem='AFFICHER " - Assez bien"'/>
+                            <item code="4# - Bien#0" algoitem='AFFICHER " - Bien"'/>
                             <item code="8#finsi" algoitem="FIN_SI"/>
                             <item code="9#sinon" algoitem="SINON">
                                 <item code="10#debutsinon" algoitem="DEBUT_SINON"/>
-                                <item code="6#moyenne&gt;=10" algoitem="SI (moyenne&gt;=10) ALORS">
+                                <item code="6#moyenne&gt;=12" algoitem="SI (moyenne&gt;=12) ALORS">
                                     <item code="7#debutsi" algoitem="DEBUT_SI"/>
-                                    <item code="4# - Passable#0" algoitem='AFFICHER " - Passable"'/>
+                                    <item code="4# - Assez bien#0" algoitem='AFFICHER " - Assez bien"'/>
                                     <item code="8#finsi" algoitem="FIN_SI"/>
                                     <item code="9#sinon" algoitem="SINON">
                                         <item code="10#debutsinon" algoitem="DEBUT_SINON"/>
-                                        <item code="4# - Non admis#0" algoitem='AFFICHER " - Non admis"'/>
+                                        <item code="6#moyenne&gt;=10" algoitem="SI (moyenne&gt;=10) ALORS">
+                                            <item code="7#debutsi" algoitem="DEBUT_SI"/>
+                                            <item code="4# - Passable#0" algoitem='AFFICHER " - Passable"'/>
+                                            <item code="8#finsi" algoitem="FIN_SI"/>
+                                            <item code="9#sinon" algoitem="SINON">
+                                                <item code="10#debutsinon" algoitem="DEBUT_SINON"/>
+                                                <item code="4# - Non admis#0" algoitem='AFFICHER " - Non admis"'/>
+                                                <item code="11#finsinon" algoitem="FIN_SINON"/>
+                                            </item>
+                                        </item>
                                         <item code="11#finsinon" algoitem="FIN_SINON"/>
                                     </item>
                                 </item>
